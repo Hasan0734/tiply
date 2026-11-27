@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -34,13 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         inter.variable,
       )}
     >
-      <body className="min-h-screen relative bg-[#0c0d14] text-slate-100  selection:bg-brand-500 selection:text-white antialiased">
-        <div className="hero-glow-blob top-10 right-10"></div>
-        <div className="hero-glow-blob -top-20 left-1/4 opacity-40"></div>
-        <div className="hero-glow-blob top-350 -left-37.5 opacity-30"></div>
-        <div className="hero-glow-blob top-[2200px] -right-25 opacity-25"></div>
+      <body className="min-h-screen relative bg-brand-dark text-slate-100  selection:bg-brand-500 selection:text-white antialiased">
+        {/* <div className="hero-glow-blob top-10 right-10"></div> */}
+        {/* <div className="hero-glow-blob -top-20 left-1/4 opacity-40"></div> */}
+        {/* <div className="hero-glow-blob top-350 -left-37.5 opacity-30"></div> */}
+        {/* <div className="hero-glow-blob top-[2200px] -right-25 opacity-25"></div> */}
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

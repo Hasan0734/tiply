@@ -26,6 +26,7 @@ import {
   X,
   Quote,
 } from "lucide-react";
+import Hero from "@/components/Hero";
 
 const featuredCreators = [
   {
@@ -130,8 +131,8 @@ const testimonials = [
 
 export default function Home() {
   return (
-    <div>
-      
-    </div>
+    <main className="relative z-10 max-w-7xl mx-auto px-6 pt-10 pb-20 space-y-24 sm:space-y-32">
+      <Hero />
+    </main>
   );
 }

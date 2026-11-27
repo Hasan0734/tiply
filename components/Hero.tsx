@@ -6,7 +6,7 @@ const Hero = () => {
       className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center pt-2 pb-6"
       data-purpose="hero-content"
     >
-      <div className="lg:col-span-6 space-y-7">
+      <div className="lg:col-span-7 space-y-7">
         <div
           className="inline-flex items-center space-x-2 bg-[#1d1b32] border border-[#2f2b4e] rounded-full px-4 py-1.5 shadow-sm"
           data-purpose="support-badge"
@@ -17,8 +17,8 @@ const Hero = () => {
           </span>
         </div>
         <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
-          A little support <br />
-          means a <span className="text-brand-500">lot.</span>
+          Tip your <br />
+          Favourite <span className="text-brand-500">Creators.</span>
         </h1>
         <p className="text-base sm:text-lg text-slate-300 max-w-xl font-normal leading-relaxed">
           A simple, seamless way to show your support with one-time tips and
@@ -49,7 +49,7 @@ const Hero = () => {
             className="inline-flex items-center bg-[#151627] hover:bg-[#1f2038] text-slate-200 hover:text-white border border-[#272a44] hover:border-brand-500/40 text-sm font-semibold px-7 py-3.5 rounded-full transition-all duration-200"
             href="#"
           >
-            Start Your Page
+            Create Your Page
           </a>
         </div>
         <div
@@ -87,20 +87,20 @@ const Hero = () => {
         </div>
       </div>
       <div
-        className="lg:col-span-6 relative flex justify-center perspective-container lg:py-6"
+        className="lg:col-span-5 relative flex justify-center perspective-container lg:py-6"
         data-purpose="hero-interactive-showcase"
       >
         <div className="absolute -top-6 right-16 text-purple-400 select-none pointer-events-none opacity-80">
           <svg
             className="w-10 h-10 transform rotate-12 stroke-current"
             fill="none"
-            stroke-width="2.5"
+            strokeWidth="2.5"
             viewBox="0 0 24 24"
           >
             <path
               d="M4 14l5-9 4 11 7-14"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             ></path>
           </svg>
         </div>
@@ -124,9 +124,7 @@ const Hero = () => {
               <p className="text-[11px] text-slate-400">Total Tips</p>
             </div>
           </div>
-          <div
-            className="creator-mockup-card relative rounded-3xl bg-linear-to-b from-brand-200 to-brand-dark border border-[#2c304d] p-3 overflow-hidden"
-          >
+          <div className="creator-mockup-card relative rounded-3xl bg-linear-to-b from-brand-200 to-brand-dark border border-[#2c304d] p-3 overflow-hidden">
             <div className="relative rounded-2xl overflow-hidden aspect-4/5 bg-slate-900">
               <img
                 alt="Featured Creator"

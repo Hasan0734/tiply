@@ -36,10 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-screen relative bg-brand-dark text-slate-100  selection:bg-brand-500 selection:text-white antialiased">
-        {/* <div className="hero-glow-blob top-10 right-10"></div> */}
-        {/* <div className="hero-glow-blob -top-20 left-1/4 opacity-40"></div> */}
-        {/* <div className="hero-glow-blob top-350 -left-37.5 opacity-30"></div> */}
-        {/* <div className="hero-glow-blob top-[2200px] -right-25 opacity-25"></div> */}
+        <div className="hero-glow-blob top-10 right-10"></div>
+        <div className="hero-glow-blob -top-20 left-1/4 opacity-40"></div>
+        <div className="hero-glow-blob top-350 -left-37.5 opacity-30"></div>
+        <div className="hero-glow-blob top-[2200px] -right-25 opacity-25"></div>
         <Navbar />
         {children}
         <Footer />

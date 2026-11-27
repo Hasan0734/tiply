@@ -186,5 +186,5 @@ export default Footer;
 async function Timestamp() {
   "use cache";
 
-  return Date.now();
+  return new Date().getFullYear();
 }

@@ -35,7 +35,7 @@ const Hero = () => {
               className="w-4 h-4 ml-0.5"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.5"
+              strokeWidth="2.5"
               viewBox="0 0 24 24"
             >
               <path
@@ -125,7 +125,7 @@ const Hero = () => {
             </div>
           </div>
           <div className="creator-mockup-card relative rounded-3xl bg-linear-to-b from-brand-200 to-brand-dark border border-[#2c304d] p-3 overflow-hidden">
-            <div className="relative rounded-2xl overflow-hidden aspect-4/5 bg-slate-900">
+            <div className="relative rounded-2xl overflow-hidden aspect-4/6 bg-slate-900 max-w-sm">
               <img
                 alt="Featured Creator"
                 className="w-full h-full object-cover object-top"
@@ -152,7 +152,7 @@ const Hero = () => {
                 <svg
                   className="w-20 mx-auto mt-0.5 text-brand-400 opacity-90 stroke-current"
                   fill="none"
-                  stroke-width="2"
+                  strokeWidth="2"
                   viewBox="0 0 100 20"
                 >
                   <path d="M5 12 Q 25 2 50 12 T 95 12"></path>
@@ -186,7 +186,7 @@ const Hero = () => {
             >
               <path
                 d="M10 50 C 40 80, 80 50, 60 20 C 45 -5, 110 5, 110 55"
-                stroke-linecap="round"
+                strokeLinecap="round"
               ></path>
             </svg>
           </div>

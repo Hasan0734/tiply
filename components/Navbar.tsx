@@ -2,8 +2,8 @@ import React from "react";
 
 const Navbar = () => {
   return (
-    <div className="backdrop-blur-2xl w-full  z-50 sticky top-0 ">
-      <header className="w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between ">
+    <div className="backdrop-blur-2xl w-full  z-50 sticky top-0 py-3">
+      <header className="w-full max-w-7xl mx-auto px-6  flex items-center justify-between ">
         <div className="flex items-center space-x-10">
           <a className="flex items-center space-x-2 group" href="#">
             <span className="text-brand-500 text-3xl font-extrabold tracking-tighter transform group-hover:rotate-45 transition-transform duration-300">
@@ -64,7 +64,7 @@ const Navbar = () => {
                 className="w-4 h-4 text-slate-400"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                strokeWidth="2"
                 viewBox="0 0 24 24"
               >
                 <circle cx="11" cy="11" r="8"></circle>

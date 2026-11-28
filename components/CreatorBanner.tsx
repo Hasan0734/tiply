@@ -1,9 +1,18 @@
+"use client";
+
 import { Heart, Share } from "lucide-react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 const CreatorBanner = () => {
   return (
-    <div className="relative w-full rounded-2xl bg-[#141523] border border-brand-cardBorder overflow-hidden shadow-xl">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="relative w-full rounded-2xl bg-[#141523] border border-brand-cardBorder overflow-hidden shadow-xl"
+    >
       <div className="absolute left-3 top-3 z-50">
         <Link
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-brand-card/80 hover:bg-[#1f2136] text-slate-300 hover:text-white text-xs font-medium border border-[#23263d] transition-all"
@@ -138,7 +147,7 @@ const CreatorBanner = () => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

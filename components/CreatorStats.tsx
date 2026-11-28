@@ -1,4 +1,7 @@
+"use client";
+
 import { LucideIcon, User, Calendar, DollarSign } from "lucide-react";
+import { motion } from "framer-motion";
 
 
 type CreatorStat = {
@@ -37,34 +40,60 @@ const stateData: CreatorStat[] = [
   },
 ];
 
+const StatCard = ({ item, index }: { item: CreatorStat; index: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+    className="flex items-center space-x-4 pt-2 md:pt-0"
+  >
+    <motion.div
+      initial={{ scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ delay: index * 0.1 + 0.1, duration: 0.4, ease: "easeOut" }}
+      className={`w-11 h-11 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0`}
+    >
+      <item.icon className="h-6 w-6" />
+    </motion.div>
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.1 + 0.2, duration: 0.4, ease: "easeOut" }}
+    >
+      <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+        {item.value}
+      </div>
+      <div className="text-xs text-slate-400 font-medium">
+        {item.description}
+      </div>
+    </motion.div>
+  </motion.div>
+);
+
 const CreatorStats = () => {
   return (
-    <div className="w-full rounded-2xl bg-[#141523] border border-brand-cardBorder p-5 sm:p-6 shadow-lg">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-brand-cardBorder">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="w-full rounded-2xl bg-[#141523] border border-brand-cardBorder p-5 sm:p-6 shadow-lg"
+    >
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-brand-cardBorder"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0 },
+          visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+        }}
+      >
         {stateData.map((item, index) => (
-          <div
-            key={index}
-            className="flex items-center space-x-4 pt-2 md:pt-0"
-          >
-            <div
-              className={`
-                w-11 h-11 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0
-              `}
-            >
-              <item.icon className="h-6 w-6" />
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                {item.value}
-              </div>
-              <div className="text-xs text-slate-400 font-medium">
-                {item.description}
-              </div>
-            </div>
-          </div>
+          <StatCard key={index} item={item} index={index} />
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

@@ -1,8 +1,60 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+
 const AppreciationCard = () => {
+  const [particles, setParticles] = useState<{x: number; y: number; velocityX: number; velocityY: number}[]>([]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setParticles(prev => [...prev, {
+        x: Math.random() * 140,
+        y: Math.random() * 140,
+        velocityX: (Math.random() - 0.5) * 0.5,
+        velocityY: (Math.random() - 0.5) * 0.5,
+      }]);
+    }, 50);
+    return () => clearInterval(interval);
+  }, []);
+
+  const particleNodes = useRef<SVGCircleElement[]>([]);
+
+  const handleMouseEnter = () => {
+    setParticles(prev => []);
+  };
+
   return (
-    <div className="lg:col-span-4 rounded-2xl bg-[#141523] border p-7 shadow-lg flex flex-col items-center justify-center text-center relative overflow-hidden">
-      <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-600/10 blur-3xl rounded-full pointer-events-none"></div>
-      <div className="relative w-36 h-36 flex items-center justify-center my-3">
+    <motion.div
+      className="lg:col-span-4 rounded-2xl bg-[#141523] border p-7 shadow-lg flex flex-col items-center justify-center text-center relative overflow-hidden"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+        className="absolute -top-12 -right-12 w-48 h-48 bg-blue-600/10 blur-3xl rounded-full pointer-events-none"
+      >
+        <motion.div
+          className="absolute inset-0 rounded-full"
+          initial={{ rotate: 0, scale: 0.5 }}
+          whileInView={{ rotate: 360, scale: 1 }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        >
+          <div className="absolute inset-0 rounded-full bg-blue-600/20 blur-xl" />
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        initial={{ rotate: -10, x: -30 }}
+        whileInView={{ rotate: 0, x: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="relative w-36 h-36 flex items-center justify-center my-3"
+      >
         <svg
           className="w-32 h-32"
           fill="none"
@@ -61,7 +113,7 @@ const AppreciationCard = () => {
           <ellipse
             cx="62"
             cy="58"
-            fill="#ddd6fe"
+            fill="#ddd6pe"
             opacity="0.4"
             rx="34"
             ry="7"
@@ -90,11 +142,23 @@ const AppreciationCard = () => {
             stroke-width="2.5"
           ></path>
         </svg>
-      </div>
-      <h3 className="text-base sm:text-lg font-bold text-white tracking-tight mt-2 max-w-50">
+      </motion.div>
+
+      <motion.h3
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+        className="text-base sm:text-lg font-bold text-white tracking-tight mt-2 max-w-50"
+      >
         Every tip means a lot to me! 💜
-      </h3>
-      <div className="mt-4 flex items-center justify-center text-blue-500">
+      </motion.h3>
+
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+        className="mt-4 flex items-center justify-center text-blue-500"
+      >
         <svg className="w-24 h-5" fill="none" viewBox="0 0 100 20">
           <path
             d="M4 14C18 3 32 17 48 8C64 -1 78 15 96 6"
@@ -103,8 +167,36 @@ const AppreciationCard = () => {
             stroke-width="3"
           ></path>
         </svg>
-      </div>
-    </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
+        className="absolute inset-0 pointer-events-none"
+      >
+        {particles.map((particle, i) => (
+          <motion.circle
+            key={i}
+            cx={particle.x}
+            cy={particle.y}
+            r="2"
+            fill="#a78bfa"
+            style={{ opacity: 0.5 }}
+            animate={{
+              cx: particle.x + particle.velocityX * 20,
+              cy: particle.y + particle.velocityY * 20,
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+        ))}
+      </motion.div>
+    </motion.div>
   );
 };
 

@@ -1,7 +1,7 @@
 const AppreciationCard = () => {
   return (
-    <div className="lg:col-span-4 rounded-2xl bg-[#141523] border border-brand-cardBorder p-7 shadow-lg flex flex-col items-center justify-center text-center relative overflow-hidden">
-      <div className="absolute -top-12 -right-12 w-48 h-48 bg-purple-600/10 blur-3xl rounded-full pointer-events-none"></div>
+    <div className="lg:col-span-4 rounded-2xl bg-[#141523] border p-7 shadow-lg flex flex-col items-center justify-center text-center relative overflow-hidden">
+      <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-600/10 blur-3xl rounded-full pointer-events-none"></div>
       <div className="relative w-36 h-36 flex items-center justify-center my-3">
         <svg
           className="w-32 h-32"
@@ -94,7 +94,7 @@ const AppreciationCard = () => {
       <h3 className="text-base sm:text-lg font-bold text-white tracking-tight mt-2 max-w-50">
         Every tip means a lot to me! 💜
       </h3>
-      <div className="mt-4 flex items-center justify-center text-brand-500">
+      <div className="mt-4 flex items-center justify-center text-blue-500">
         <svg className="w-24 h-5" fill="none" viewBox="0 0 100 20">
           <path
             d="M4 14C18 3 32 17 48 8C64 -1 78 15 96 6"

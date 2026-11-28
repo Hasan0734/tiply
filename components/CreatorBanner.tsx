@@ -20,13 +20,13 @@ const CreatorBanner = () => {
           className="w-full h-full object-cover object-[center_35%]"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPtTsOH96W23xbQZ_dxEel_4Nia880NzMjxTvqqGNDTCb1w6t0atqQJJExge0qrQf4Ga7W4wvHunZS69e_K1YE4JOgFHwBcinlZCgu1jmbIrx69Lape-bR_-SwV1azdG9rwGCQjT0Uy0WoGPCqyQEk2buCjgXz-Hi0sLTc5EvIUo6XCvQbb8x3zfHjEG8cNFWBDR8ZmSmIXs7ynfiytwBHJ3c679TynQC1sbtyHq8"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-[#141523] via-transparent to-transparent opacity-90"></div>
+        <div className="absolute inset-0 bg-linear-to-t from-[#1e1f30] via-transparent to-transparent opacity-90"></div>
       </div>
       <div className="relative px-6 sm:px-8 pb-6 pt-0">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 -mt-16 sm:-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end gap-5">
             <div className="relative shrink-0 w-28 h-28 sm:w-32 sm:h-32">
-              <div className="w-full h-full rounded-full overflow-hidden border-4 border-[#141523] bg-[#1a1b2a] shadow-2xl">
+              <div className="w-full h-full rounded-full overflow-hidden border-3 border-dashed border-blue-900 bg-[#1a1b2a] shadow-2xl">
                 <img
                   alt="Jahid Hasan"
                   className="w-full h-full object-cover"
@@ -34,7 +34,7 @@ const CreatorBanner = () => {
                 />
               </div>
               <span
-                className="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center border-2 border-[#141523] shadow-md"
+                className="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-blue-500 text-white flex items-center justify-center border-2 border-[#141523] shadow-md"
                 title="Verified Creator"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
@@ -118,7 +118,7 @@ const CreatorBanner = () => {
           </div>
           <div className="flex items-center space-x-3 shrink-0 self-start md:self-end pb-1">
             <button
-              className="inline-flex items-center space-x-2 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-purple-900/30 transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-purple-900/30 transition-all cursor-pointer"
               id="header-support-btn"
               type="button"
             >

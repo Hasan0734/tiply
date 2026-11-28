@@ -1,5 +1,5 @@
 import CreatorBanner from "@/components/CreatorBanner";
-import CreatorStates from "@/components/CreatorStates";
+import CreatorStates from "@/components/CreatorStats";
 import Support from "@/components/Support";
 
 export default function Creator() {

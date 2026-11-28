@@ -8,9 +8,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#1c1f33]">
           <div className="lg:col-span-2 space-y-4">
             <a className="flex items-center space-x-2.5 group" href="#">
-              <span className="text-brand-500 text-2xl font-extrabold">
+              <span className="text-blue-500 text-2xl font-extrabold">
                 <svg
-                  className="w-6 h-6 text-brand-500"
+                  className="w-6 h-6 text-blue-500"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >

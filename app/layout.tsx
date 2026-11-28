@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         inter.variable,
       )}
     >
-      <body className="min-h-screen relative bg-brand-dark text-slate-100  selection:bg-brand-500 selection:text-white antialiased">
+      <body className="min-h-screen relative bg-brand-dark text-slate-100  selection:bg-blue-500 selection:text-white antialiased">
         <div className="hero-glow-blob top-10 right-10"></div>
         <div className="hero-glow-blob -top-20 left-1/4 opacity-40"></div>
         <Navbar />

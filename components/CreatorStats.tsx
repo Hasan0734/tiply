@@ -1,7 +1,7 @@
 import { LucideIcon, User, Calendar, DollarSign } from "lucide-react";
 
 
-type CreatorState = {
+type CreatorStat = {
   label: string;
   value: string | number;
   icon: LucideIcon;
@@ -10,7 +10,7 @@ type CreatorState = {
   description: string;
 };
 
-const stateData: CreatorState[] = [
+const stateData: CreatorStat[] = [
   {
     label: "Total Tips",
     value: "$12,450",
@@ -37,7 +37,7 @@ const stateData: CreatorState[] = [
   },
 ];
 
-const CreatorStates = () => {
+const CreatorStats = () => {
   return (
     <div className="w-full rounded-2xl bg-[#141523] border border-brand-cardBorder p-5 sm:p-6 shadow-lg">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-brand-cardBorder">
@@ -68,4 +68,4 @@ const CreatorStates = () => {
   );
 };
 
-export default CreatorStates;
+export default CreatorStats;

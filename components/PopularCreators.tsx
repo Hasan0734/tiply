@@ -3,7 +3,7 @@ import React from "react";
 const PopularCreators = () => {
   return (
     <section
-      className="mt-20 lg:mt-24 pt-4 border-t border-[#1d2035]/60"
+      className="mt-20 lg:mt-24 pt-4 "
       data-purpose="popular-creators-list"
     >
       <div className="flex items-center justify-between mb-6">
@@ -35,7 +35,7 @@ const PopularCreators = () => {
                   Code with Tahmid
                 </h3>
                 <svg
-                  className="w-3.5 h-3.5 text-blue-400 flex-shrink-0"
+                  className="w-3.5 h-3.5 text-blue-400 shrink-0"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >

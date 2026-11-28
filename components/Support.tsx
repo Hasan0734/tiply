@@ -91,7 +91,7 @@ const Support = () => {
                     key={type.id}
                     className={`support-radio-card block p-3.5 rounded-xl border cursor-pointer transition-all ${
                       isActive
-                        ? "border-brand-600 bg-[#1a1b2e]/60"
+                        ? "border-blue-600 bg-[#1a1b2e]/60"
                         : "border-brand-cardBorder bg-[#171827]/40 hover:border-slate-600"
                     }`}
                     data-type={type.id}
@@ -99,12 +99,12 @@ const Support = () => {
                     <div className="flex items-start space-x-3">
                       <div
                         className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                          isActive ? "border-brand-600" : "border-slate-600"
+                          isActive ? "border-blue-600" : "border-slate-600"
                         }`}
                       >
                         <div
                           className={`radio-dot w-2 h-2 rounded-full ${
-                            isActive ? "bg-brand-600" : "bg-transparent"
+                            isActive ? "bg-blue-600" : "bg-transparent"
                           }`}
                         ></div>
                       </div>
@@ -114,7 +114,7 @@ const Support = () => {
                             {type.title}
                           </span>
                           {type.badge && (
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-700 text-white">
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-700 text-white">
                               {type.badge}
                             </span>
                           )}
@@ -146,7 +146,7 @@ const Support = () => {
                       key={amount}
                       className={`amount-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                         isActive
-                          ? "bg-brand-600 text-white border-brand-600 shadow-md shadow-purple-900/30"
+                          ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-purple-900/30"
                           : "bg-[#1a1b2b] text-slate-300 hover:text-white border-brand-cardBorder"
                       }`}
                       data-amount={amount}
@@ -160,7 +160,7 @@ const Support = () => {
                 <button
                   className={`amount-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                     selectedAmount === "custom"
-                      ? "bg-brand-600 text-white border-brand-600 shadow-md shadow-purple-900/30"
+                      ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-purple-900/30"
                       : "bg-[#1a1b2b] text-slate-300 hover:text-white border-brand-cardBorder"
                   }`}
                   data-amount="custom"
@@ -191,7 +191,7 @@ const Support = () => {
                   Add a message (optional)
                 </label>
                 <textarea
-                  className="w-full bg-[#12131f] border border-brand-cardBorder focus:border-brand-600 focus:ring-1 focus:ring-brand-600 text-xs text-slate-200 placeholder-slate-500 rounded-xl p-3.5 resize-none h-24 outline-none transition-all"
+                  className="w-full bg-[#12131f] border border-brand-cardBorder focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-xs text-slate-200 placeholder-slate-500 rounded-xl p-3.5 resize-none h-24 outline-none transition-all"
                   id="support-message"
                   placeholder="Your kind words..."
                   value={message}
@@ -203,7 +203,7 @@ const Support = () => {
         </div>
         <div className="mt-6 pt-2">
           <button
-            className="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-lg shadow-purple-900/30 transition-all flex items-center justify-center space-x-2 cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-purple-900/30 transition-all flex items-center justify-center space-x-2 cursor-pointer"
             id="checkout-action-btn"
             type="submit"
           >

@@ -1,14 +1,20 @@
-import React from "react";
+"use client";
+
+import { motion } from "framer-motion";
 
 const FinalCTASection = () => {
   return (
-    <section
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
       className="relative rounded-3xl overflow-hidden border border-blue-500/30 p-8 sm:p-14 text-center bg-linear-to-b from-[#171f34] via-[#141a25] to-[#0e121b] shadow-2xl"
       data-purpose="final-call-to-action"
     >
       <div className="absolute inset-0 bg-radial from-blue-500/20 via-transparent to-transparent pointer-events-none"></div>
       <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-        <div className="inline-flex items-center space-x-1.5 bg-blue-500/15 border border-blaue-500/30 text-blue-300 text-xs font-semibold px-3.5 py-1 rounded-full">
+        <div className="inline-flex items-center space-x-1.5 bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs font-semibold px-3.5 py-1 rounded-full">
           <span>✦ Start your journey today</span>
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -34,7 +40,7 @@ const FinalCTASection = () => {
           </a>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

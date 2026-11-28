@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const steps = [
   {
@@ -64,7 +65,15 @@ const HowItWorks = () => {
   }, []);
 
   return (
-    <section className="pt-6 relative" data-purpose="how-it-works-section" id="how-it-works">
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="pt-6 relative"
+      data-purpose="how-it-works-section"
+      id="how-it-works"
+    >
       {/* Background ambient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full opacity-5 blur-3xl pointer-events-none" style={{
         background: `linear-gradient(to bottom, #3b82f633, #a855f733, #ec489933)`,
@@ -185,7 +194,7 @@ const HowItWorks = () => {
       </div>
 
 
-    </section>
+    </motion.section>
   );
 };
 

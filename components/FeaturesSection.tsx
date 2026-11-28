@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 const features = [
   {
@@ -192,8 +193,8 @@ const features = [
   },
 ];
 
-const FeaturesSection = () => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+const FeatureCard = ({ feature, index }: { feature: typeof features[0]; index: number }) => {
+  const [hovered, setHovered] = useState(false);
 
   const getBadgeStyles = (variant: string) => {
     const base = "text-[10px] font-semibold px-2.5 py-1 rounded-full";
@@ -212,8 +213,137 @@ const FeaturesSection = () => {
   };
 
   return (
-    <section className="pt-6" data-purpose="features-overview" id="features">
-      <div className="text-center max-w-2xl mx-auto mb-14">
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+      className="relative group rounded-3xl p-8 transition-all duration-500 overflow-hidden"
+      role="listitem"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      tabIndex={0}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+      style={{
+        backgroundColor: "#141626",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor:
+          hovered
+            ? feature.accentBorder
+            : "rgba(35, 38, 61, 1)",
+        boxShadow:
+          hovered
+            ? `0 25px 50px -12px rgba(0,0,0,0.4), 0 0 0 1px ${feature.accentBorder}, 0 0 60px -20px ${feature.accentGlow}`
+            : "0 4px 20px -4px rgba(0,0,0,0.3)",
+      }}
+    >
+      {/* Animated background gradient on hover */}
+      <div
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+        style={{
+          background: `linear-gradient(135deg, ${feature.accent}10 0%, transparent 50%)`,
+        }}
+      />
+
+      {/* Top accent bar */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-0 h-0.5 transition-all duration-500 group-hover:w-3/4 pointer-events-none"
+        style={{
+          background: `linear-gradient(to right, transparent, ${feature.accent}, transparent)`,
+          borderRadius: "9999px",
+        }}
+      />
+
+      <div className="flex justify-between">
+        {/* Icon container with depth */}
+        <div className="relative z-10 mb-6">
+          <div
+            className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 relative overflow-hidden"
+            style={{
+              backgroundColor: feature.accentLight,
+              border: `1px solid ${feature.accentBorder}`,
+            }}
+          >
+            {/* Subtle shine effect */}
+            <div
+              className="absolute inset-0 -translate-x-full skew-x-12 transition-transform duration-700 group-hover:translate-x-full"
+              style={{
+                background: `linear-gradient(to right, transparent, ${feature.accent}40, transparent)`,
+              }}
+            />
+            <span style={{ color: feature.accent }}>{feature.icon}</span>
+          </div>
+        </div>
+
+        {/* Badge */}
+        <div className="relative z-10 mb-4">
+          <span className={getBadgeStyles(feature.badgeVariant)}>
+            {feature.badgeLabel}
+          </span>
+        </div>
+      </div>
+
+      <h3 className="relative z-10 text-xl font-bold text-white mb-3 leading-snug">
+        {feature.title}
+      </h3>
+      <p className="relative z-10 text-slate-400 text-sm leading-relaxed mb-6">
+        {feature.description}
+      </p>
+
+      {/* Bottom content */}
+      {feature.bottomContent && (
+        <div
+          className="relative z-10 pt-4 border-t transition-opacity duration-300"
+          style={{ borderColor: "rgba(35, 38, 61, 0.5)" }}
+        >
+          {feature.bottomContent}
+        </div>
+      )}
+
+      {/* Floating decorative element */}
+      <div
+        className="absolute bottom-4 right-4 w-20 h-20 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at center, ${feature.accent}15 0%, transparent 70%)`,
+          transform: "translate(30%, 30%) scale(0.7)",
+        }}
+      />
+
+      {/* Corner accent dots */}
+      <div className="absolute top-4 right-4 flex space-x-1 pointer-events-none">
+        <div
+          className="w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100"
+          style={{ backgroundColor: feature.accent }}
+        />
+        <div
+          className="w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 delay-200"
+          style={{ backgroundColor: feature.accent }}
+        />
+      </div>
+    </motion.article>
+  );
+};
+
+const FeaturesSection = () => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="pt-6"
+      data-purpose="features-overview"
+      id="features"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+        className="text-center max-w-2xl mx-auto mb-14"
+      >
         <div className="inline-flex items-center space-x-2 bg-[#1d1b32] border border-[#2f2b4e] rounded-full px-4 py-1.5 mb-4">
           <span className="text-xs font-semibold text-blue-400 uppercase tracking-widest">
             Why Tiply
@@ -226,120 +356,26 @@ const FeaturesSection = () => {
           Tailored tools built specifically for passionate creators and their
           most loyal backers.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        role="list"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0 },
+          visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.1 },
+          },
+        }}
+      >
         {features.map((feature, index) => (
-          <article
-            key={feature.id}
-            className="relative group rounded-3xl p-8 transition-all duration-500 overflow-hidden"
-            role="listitem"
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
-            tabIndex={0}
-            onFocus={() => setHoveredIndex(index)}
-            onBlur={() => setHoveredIndex(null)}
-            style={{
-              backgroundColor: "#141626",
-              borderWidth: "1px",
-              borderStyle: "solid",
-              borderColor:
-                hoveredIndex === index
-                  ? feature.accentBorder
-                  : "rgba(35, 38, 61, 1)",
-              boxShadow:
-                hoveredIndex === index
-                  ? `0 25px 50px -12px rgba(0,0,0,0.4), 0 0 0 1px ${feature.accentBorder}, 0 0 60px -20px ${feature.accentGlow}`
-                  : "0 4px 20px -4px rgba(0,0,0,0.3)",
-            }}
-          >
-            {/* Animated background gradient on hover */}
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-              style={{
-                background: `linear-gradient(135deg, ${feature.accent}10 0%, transparent 50%)`,
-              }}
-            />
-
-            {/* Top accent bar */}
-            <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-0 h-0.5 transition-all duration-500 group-hover:w-3/4 pointer-events-none"
-              style={{
-                background: `linear-gradient(to right, transparent, ${feature.accent}, transparent)`,
-                borderRadius: "9999px",
-              }}
-            />
-
-            <div className="flex justify-between">
-              {/* Icon container with depth */}
-              <div className="relative z-10 mb-6">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 relative overflow-hidden"
-                  style={{
-                    backgroundColor: feature.accentLight,
-                    border: `1px solid ${feature.accentBorder}`,
-                  }}
-                >
-                  {/* Subtle shine effect */}
-                  <div
-                    className="absolute inset-0 -translate-x-full skew-x-12 transition-transform duration-700 group-hover:translate-x-full"
-                    style={{
-                      background: `linear-gradient(to right, transparent, ${feature.accent}40, transparent)`,
-                    }}
-                  />
-                  <span style={{ color: feature.accent }}>{feature.icon}</span>
-                </div>
-              </div>
-
-              {/* Badge */}
-              <div className="relative z-10 mb-4">
-                <span className={getBadgeStyles(feature.badgeVariant)}>
-                  {feature.badgeLabel}
-                </span>
-              </div>
-            </div>
-
-            <h3 className="relative z-10 text-xl font-bold text-white mb-3 leading-snug">
-              {feature.title}
-            </h3>
-            <p className="relative z-10 text-slate-400 text-sm leading-relaxed mb-6">
-              {feature.description}
-            </p>
-
-            {/* Bottom content */}
-            {feature.bottomContent && (
-              <div
-                className="relative z-10 pt-4 border-t transition-opacity duration-300"
-                style={{ borderColor: "rgba(35, 38, 61, 0.5)" }}
-              >
-                {feature.bottomContent}
-              </div>
-            )}
-
-            {/* Floating decorative element */}
-            <div
-              className="absolute bottom-4 right-4 w-20 h-20 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"
-              style={{
-                background: `radial-gradient(circle at center, ${feature.accent}15 0%, transparent 70%)`,
-                transform: "translate(30%, 30%) scale(0.7)",
-              }}
-            />
-
-            {/* Corner accent dots */}
-            <div className="absolute top-4 right-4 flex space-x-1 pointer-events-none">
-              <div
-                className="w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100"
-                style={{ backgroundColor: feature.accent }}
-              />
-              <div
-                className="w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 delay-200"
-                style={{ backgroundColor: feature.accent }}
-              />
-            </div>
-          </article>
+          <FeatureCard key={feature.id} feature={feature} index={index} />
         ))}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

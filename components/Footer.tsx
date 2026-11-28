@@ -1,13 +1,29 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
 const Footer = () => {
+  const [year, setYear] = useState(2026);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
-    <footer
+    <motion.footer
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
       className="relative z-20 border-t border-[#1c1f33] bg-brand-dark/90 backdrop-blur-md pt-16 pb-12"
       data-purpose="site-footer"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#1c1f33]">
           <div className="lg:col-span-2 space-y-4">
-            <a className="flex items-center space-x-2.5 group" href="#">
+            <Link className="flex items-center space-x-2.5 group" href="/">
               <span className="text-blue-500 text-2xl font-extrabold">
                 <svg
                   className="w-6 h-6 text-blue-500"
@@ -20,14 +36,14 @@ const Footer = () => {
               <span className="text-2xl font-bold tracking-tight text-white">
                 Tiply
               </span>
-            </a>
+            </Link>
             <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
               Empowering creative independence worldwide. Simple support, direct
               connections, and honest relationships.
             </p>
             <div className="pt-2">
               <p className="text-xs text-slate-500">
-                © <Timestamp /> Tiply Inc. All rights reserved.
+                © {year} Tiply Inc. All rights reserved.
               </p>
             </div>
           </div>
@@ -177,14 +193,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 
 export default Footer;
-
-async function Timestamp() {
-  "use cache";
-
-  return new Date().getFullYear();
-}
